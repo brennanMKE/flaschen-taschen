@@ -92,7 +92,7 @@ const char *ReadImageData(const char *in_buffer, size_t buf_len,
     if (parse_buffer == NULL) return in_buffer;
     const int range = readNextNumber(&parse_buffer, end, info);
     if (parse_buffer == NULL) return in_buffer;
-    if (!isspace(*parse_buffer++)) return in_buffer;   // last char before data
+    while (parse_buffer < end && isspace(*parse_buffer)) ++parse_buffer;
     // Now make sure that the rest of the buffer still makes sense
     const size_t expected_image_data = width * height * 3;
     const size_t actual_data = end - parse_buffer;
